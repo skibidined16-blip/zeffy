@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9dd9ee">
+<title>2nd Monthsary♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:#dff5ff;
+    color:#315c6b;
+    overflow:hidden;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+button{
+    font-family:inherit;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.opening{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:linear-gradient(
+        180deg,
+        #91d2eb 0%,
+        #bde8f7 50%,
+        #eafaff 100%
+    );
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.opening.hide{
+    opacity:0;
+    transform:translateY(-100%);
+    pointer-events:none;
+}
+
+.opening-content{
+    position:relative;
+    z-index:5;
+    padding:25px;
+    animation:appear 1.2s ease;
+}
+
+.small{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:10px;
+    color:#4d7c8c;
+}
+
+.opening h1{
+    margin-top:20px;
+    font-family:"Playfair Display",serif;
+    font-size:clamp(50px,13vw,80px);
+    font-weight:400;
+    line-height:.9;
+    color:#28586a;
+}
+
+.subtitle{
+    margin-top:25px;
+    font-size:14px;
+    line-height:1.8;
+    color:#537b88;
+}
+
+.open-btn{
+    margin-top:30px;
+    padding:15px 28px;
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:50px;
+    background:rgba(255,255,255,.38);
+    backdrop-filter:blur(15px);
+    color:#315f70;
+    cursor:pointer;
+    box-shadow:0 15px 40px rgba(50,120,150,.12);
+    transition:.25s;
+}
+
+.open-btn:active{
+    transform:scale(.94);
+}
+
+.cloud{
+    position:absolute;
+    width:180px;
+    height:55px;
+    background:rgba(255,255,255,.7);
+    border-radius:100px;
+    opacity:.75;
+}
+
+.cloud:before,
+.cloud:after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud:before{
+    width:70px;
+    height:70px;
+    left:30px;
+    bottom:15px;
+}
+
+.cloud:after{
+    width:90px;
+    height:90px;
+    right:25px;
+    bottom:10px;
+}
+
+.cloud1{
+    top:12%;
+    left:-200px;
+    animation:cloudMove 25s linear infinite;
+}
+
+.cloud2{
+    top:32%;
+    right:-200px;
+    transform:scale(.7);
+    animation:cloudReverse 30s linear infinite;
+}
+
+.cloud3{
+    top:70%;
+    left:10%;
+    transform:scale(.5);
+    animation:cloudFloat 8s ease-in-out infinite;
+}
+
+.cloud4{
+    top:52%;
+    right:8%;
+    transform:scale(.45);
+    animation:cloudFloat 10s ease-in-out infinite reverse;
+}
+
+@keyframes cloudMove{
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(calc(100vw + 400px));
+    }
+}
+
+@keyframes cloudReverse{
+    from{
+        transform:translateX(0) scale(.7);
+    }
+
+    to{
+        transform:translateX(calc(-100vw - 400px)) scale(.7);
+    }
+}
+
+@keyframes cloudFloat{
+    50%{
+        transform:translateY(-20px) scale(.5);
+    }
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.book-scene{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:
+        linear-gradient(
+            180deg,
+            #d8f4ff,
+            #a9dceb
+        );
+}
+
+.book-scene.show{
+    display:flex;
+    animation:sceneAppear 1s ease;
+}
+
+@keyframes sceneAppear{
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+.book{
+    position:relative;
+    width:min(88vw,700px);
+    height:min(76vh,570px);
+    perspective:2200px;
+}
+
+.book-shadow{
+    position:absolute;
+    left:50%;
+    bottom:-35px;
+    width:88%;
+    height:35px;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:rgba(30,100,125,.18);
+    filter:blur(18px);
+}
+
+.book-inside{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    border-radius:10px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(100,170,185,.12),
+            transparent 15%,
+            transparent 85%,
+            rgba(100,170,185,.12)
+        ),
+        #faffff;
+    box-shadow:
+        0 30px 70px rgba(40,100,125,.25),
+        inset 0 0 40px rgba(100,160,175,.08);
+}
+
+.book-inside:before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(100,170,185,.2);
+    border-radius:7px;
+    pointer-events:none;
+}
+
+.letter-page{
+    position:absolute;
+    inset:0;
+    padding:clamp(28px,6vw,55px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    overflow-y:auto;
+    scrollbar-width:none;
+}
+
+.letter-page::-webkit-scrollbar{
+    display:none;
+}
+
+.flower{
+    position:absolute;
+    color:#8ec9d7;
+    opacity:.7;
+    pointer-events:none;
+}
+
+.flower1{
+    top:18px;
+    left:20px;
+    font-size:55px;
+    transform:rotate(-18deg);
+}
+
+.flower2{
+    top:25px;
+    right:20px;
+    font-size:42px;
+    transform:rotate(20deg);
+}
+
+.flower3{
+    bottom:18px;
+    left:22px;
+    font-size:40px;
+    transform:rotate(15deg);
+}
+
+.flower4{
+    bottom:20px;
+    right:22px;
+    font-size:52px;
+    transform:rotate(-15deg);
+}
+
+.eyebrow{
+    font-size:9px;
+    letter-spacing:4px;
+    color:#78a2af;
+    margin-bottom:15px;
+}
+
+.heart{
+    font-size:43px;
+    color:#68b3cc;
+    margin-bottom:14px;
+    animation:beat 1.6s ease-in-out infinite;
+}
+
+.letter-page h2{
+    font-family:"Playfair Display",serif;
+    font-weight:400;
+    font-size:clamp(38px,7vw,55px);
+    line-height:1;
+    color:#315f70;
+    margin-bottom:25px;
+}
+
+.letter-page h2 span{
+    color:#4b9dbb;
+    font-style:italic;
+}
+
+.letter{
+    max-width:570px;
+    margin:auto;
+    text-align:left;
+}
+
+.letter p{
+    font-size:12px;
+    line-height:1.9;
+    color:#567782;
+    margin-bottom:16px;
+}
+
+.signature{
+    font-family:"Playfair Display",serif;
+    font-size:21px!important;
+    font-style:italic;
+    color:#386d80!important;
+    margin-top:5px;
+}
+
+.monthsary{
+    margin-top:12px;
+    text-align:center;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#91adb6;
+}
+
+.cover{
+    position:absolute;
+    inset:0;
+    z-index:10;
+    transform-origin:left center;
+    transform-style:preserve-3d;
+    transition:
+        transform 1.8s
+        cubic-bezier(.65,.05,.36,1);
+    cursor:pointer;
+}
+
+.book.open .cover{
+    transform:rotateY(-178deg);
+}
+
+.cover-front,
+.cover-back{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    backface-visibility:hidden;
+}
+
+.cover-front{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255,255,255,.5),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #7fc7df,
+            #b9e8f5
+        );
+    box-shadow:
+        0 30px 70px rgba(40,100,125,.3),
+        inset 0 0 0 1px rgba(255,255,255,.55);
+}
+
+.cover-front:before{
+    content:"";
+    position:absolute;
+    inset:18px;
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:7px;
+}
+
+.cover-back{
+    transform:rotateY(180deg);
+    background:#a6dce9;
+}
+
+.cover-content{
+    position:relative;
+    z-index:3;
+    padding:30px;
+}
+
+.cover-small{
+    font-size:9px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.9);
+}
+
+.cover-heart{
+    width:90px;
+    height:90px;
+    margin:25px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:rgba(255,255,255,.22);
+    border:1px solid rgba(255,255,255,.6);
+    font-size:42px;
+    color:white;
+    animation:beat 1.6s infinite;
+}
+
+.cover-title{
+    font-family:"Playfair Display",serif;
+    color:white;
+    font-size:clamp(45px,10vw,70px);
+    font-weight:400;
+    line-height:.9;
+}
+
+.cover-title span{
+    font-style:italic;
+}
+
+.cover-subtitle{
+    margin-top:22px;
+    font-size:9px;
+    letter-spacing:3px;
+    color:rgba(255,255,255,.85);
+}
+
+.tap-text{
+    margin-top:28px;
+    font-size:10px;
+    letter-spacing:2px;
+    color:rgba(255,255,255,.9);
+    animation:pulse 1.8s infinite;
+}
+
+.cover-cloud{
+    position:absolute;
+    width:190px;
+    height:55px;
+    border-radius:50px;
+    background:rgba(255,255,255,.2);
+}
+
+.cover-cloud.one{
+    top:15%;
+    left:-50px;
+}
+
+.cover-cloud.two{
+    bottom:15%;
+    right:-50px;
+    transform:scale(.7);
+}
+
+.close{
+    position:fixed;
+    z-index:100;
+    top:18px;
+    right:18px;
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:50%;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(12px);
+    color:#315f70;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.float-heart{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    z-index:200;
+    color:rgba(255,255,255,.85);
+    animation:rise linear forwards;
+}
+
+@keyframes rise{
+    0%{
+        transform:
+            translateY(0)
+            translateX(0)
+            scale(.5);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            translateY(-110vh)
+            translateX(var(--x))
+            scale(1.2);
+        opacity:0;
+    }
+}
+
+@keyframes beat{
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+@keyframes pulse{
+    50%{
+        opacity:.45;
+    }
+}
+
+@media(max-width:600px){
+
+    .book{
+        width:92vw;
+        height:76vh;
+    }
+
+    .letter-page{
+        padding:28px 25px;
+    }
+
+    .letter-page h2{
+        font-size:39px;
+        margin-bottom:18px;
+    }
+
+    .letter p{
+        font-size:10.5px;
+        line-height:1.7;
+        margin-bottom:11px;
+    }
+
+    .flower1{
+        top:12px;
+        left:12px;
+        font-size:38px;
+    }
+
+    .flower2{
+        top:18px;
+        right:12px;
+        font-size:30px;
+    }
+
+    .flower3{
+        bottom:12px;
+        left:12px;
+        font-size:30px;
+    }
+
+    .flower4{
+        bottom:12px;
+        right:12px;
+        font-size:38px;
+    }
+
+    .cover-heart{
+        width:75px;
+        height:75px;
+        font-size:35px;
+        margin:20px auto;
+    }
+
+    .cover-title{
+        font-size:48px;
+    }
+}
+
+@media(max-height:650px){
+
+    .book{
+        height:80vh;
+    }
+
+    .letter-page{
+        padding:20px 25px;
+    }
+
+    .letter-page h2{
+        margin-bottom:10px;
+    }
+
+    .letter p{
+        font-size:9.5px;
+        line-height:1.55;
+        margin-bottom:7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="opening" id="opening">
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+    <div class="opening-content">
+
+        <div class="small">
+            ♡
+        </div>
+
+        <h1>
+            FOR ZEF<br>
+            
+        </h1>
+
+        <p class="subtitle">
+            ^⁠_⁠^<br>
+     
+        </p>
+
+        <button class="open-btn" id="openBtn">
+            OPEN ಥ_ಥ
+        </button>
+
+    </div>
+
+</div>
+
+
+<div id="hearts"></div>
+
+
+<div class="book-scene" id="bookScene">
+
+    <button class="close" id="closeBook">
+        ×
+    </button>
+
+
+    <div class="book" id="book">
+
+        <div class="book-shadow"></div>
+
+
+        <div class="book-inside">
+
+            <div class="letter-page">
+
+                <div class="flower flower1">
+                    ❀
+                </div>
+
+                <div class="flower flower2">
+                    ✿
+                </div>
+
+                <div class="flower flower3">
+                    ✿
+                </div>
+
+                <div class="flower flower4">
+                    ❀
+                </div>
+
+
+                <div class="eyebrow">
+                    FROM MY HEART
+                </div>
+
+                <div class="heart">
+                    ♡
+                </div>
+
+                <h2>
+                     Dear <span>Zef</span>
+                </h2>
+
+
+                <div class="letter">
+
+                    <p>
+                        Happy 2nd monthsary, baby. ♡
+                        I don't always know how to put
+                        everything I feel into words, but
+                        I hope you know how thankful I am
+                        that I get to have you in my life.
+                    </p>
+
+                    <p>
+                        These two months may seem short,
+                        but every conversation, every laugh,
+                        every good morning and good night,
+                        and every little moment we share
+                        has become something special to me.
+                    </p>
+
+                    <p>
+                        I know being in an LDR isn't always
+                        easy. There are days when I wish I
+                        could simply be beside you, hold
+                        your hand, hug you, or spend an
+                        ordinary day with you. But even
+                        with all the distance between us,
+                        you still manage to make me feel
+                        close to you.
+                    </p>
+
+                    <p>
+                        Thank you for staying, for
+                        understanding me, for listening,
+                        and for making my ordinary days
+                        a little brighter. Thank you for
+                        being someone I can always look
+                        forward to, even from miles away.
+                    </p>
+
+                    <p>
+                        I don't know what every tomorrow
+                        will bring, but I know that for now,
+                        I'm happy that it's you. And if I
+                        could choose again, I would still
+                        choose you.
+                    </p>
+
+                    <p>
+                        Two months down, my baby. Here's
+                        to all the little moments, memories,
+                        and days that are still waiting for us.
+                        I LOVE YOU BABY! 
+                    </p>
+
+                    <p class="signature">
+                        -ned<br>
+                        ♡ 
+                    </p>
+
+                </div>
+
+
+                <div class="monthsary">
+                    HAPPY 2ND MONTHSARY ♡
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="cover" id="cover">
+
+            <div class="cover-front">
+
+                <div class="cover-cloud one"></div>
+                <div class="cover-cloud two"></div>
+
+                <div class="cover-content">
+
+                    <div class="cover-small">
+                        zzz
+                    </div>
+
+                    <div class="cover-heart">
+                        ♥
+                    </div>
+
+                    <div class="cover-title">
+                        LETTER<br>
+                        <span></span>
+                    </div>
+
+                    <div class="cover-subtitle">
+                        TWO MONTHS WITH YOU
+                    </div>
+
+                    <div class="tap-text">
+                        TAP TO OPEN ♡
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="cover-back"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const opening =
+    document.getElementById("opening");
+
+const openBtn =
+    document.getElementById("openBtn");
+
+const bookScene =
+    document.getElementById("bookScene");
+
+const book =
+    document.getElementById("book");
+
+const cover =
+    document.getElementById("cover");
+
+const closeBook =
+    document.getElementById("closeBook");
+
+const hearts =
+    document.getElementById("hearts");
+
+
+let isOpen = false;
+
+
+function createHearts(amount){
+
+    for(let i = 0; i < amount; i++){
+
+        const heart =
+            document.createElement("span");
+
+        heart.className =
+            "float-heart";
+
+        heart.innerHTML =
+            Math.random() > .5
+            ? "♡"
+            : "♥";
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+        heart.style.fontSize =
+            10 + Math.random() * 18 + "px";
+
+        heart.style.animationDuration =
+            4 + Math.random() * 5 + "s";
+
+        heart.style.setProperty(
+            "--x",
+            Math.random() * 160 - 80 + "px"
+        );
+
+        hearts.appendChild(heart);
+
+        setTimeout(function(){
+
+            heart.remove();
+
+        },9000);
+
+    }
+
+}
+
+
+openBtn.addEventListener(
+    "click",
+    function(){
+
+        createHearts(40);
+
+        opening.classList.add("hide");
+
+        setTimeout(function(){
+
+            opening.style.display =
+                "none";
+
+            bookScene.classList.add(
+                "show"
+            );
+
+        },900);
+
+    }
+);
+
+
+cover.addEventListener(
+    "click",
+    function(){
+
+        if(isOpen){
+            return;
+        }
+
+        book.classList.add(
+            "open"
+        );
+
+        isOpen = true;
+
+        createHearts(15);
+
+    }
+);
+
+
+closeBook.addEventListener(
+    "click",
+    function(){
+
+        if(isOpen){
+
+            book.classList.remove(
+                "open"
+            );
+
+            isOpen = false;
+
+            setTimeout(function(){
+
+                bookScene.classList.remove(
+                    "show"
+                );
+
+                opening.style.display =
+                    "flex";
+
+                opening.classList.remove(
+                    "hide"
+                );
+
+            },900);
+
+        }else{
+
+            bookScene.classList.remove(
+                "show"
+            );
+
+            opening.style.display =
+                "flex";
+
+            opening.classList.remove(
+                "hide"
+            );
+
+        }
+
+    }
+);
+
+
+let startX = 0;
+
+
+book.addEventListener(
+    "touchstart",
+    function(event){
+
+        startX =
+            event.changedTouches[0].screenX;
+
+    },
+    {
+        passive:true
+    }
+);
+
+
+book.addEventListener(
+    "touchend",
+    function(event){
+
+        const endX =
+            event.changedTouches[0].screenX;
+
+        const distance =
+            endX - startX;
+
+        if(distance < -50 && !isOpen){
+
+            book.classList.add(
+                "open"
+            );
+
+            isOpen = true;
+
+            createHearts(12);
+
+        }
+
+        if(distance > 50 && isOpen){
+
+            book.classList.remove(
+                "open"
+            );
+
+            isOpen = false;
+
+        }
+
+    },
+    {
+        passive:true
+    }
+);
+
+
+setInterval(
+    function(){
+
+        if(
+            bookScene.classList.contains(
+                "show"
+            )
+        ){
+
+            const heart =
+                document.createElement("span");
+
+            heart.className =
+                "float-heart";
+
+            heart.innerHTML =
+                Math.random() > .5
+                ? "♡"
+                : "♥";
+
+            heart.style.left =
+                Math.random() * 100 + "%";
+
+            heart.style.fontSize =
+                10 + Math.random() * 12 + "px";
+
+            heart.style.animationDuration =
+                6 + Math.random() * 5 + "s";
+
+            heart.style.setProperty(
+                "--x",
+                Math.random() * 120 - 60 + "px"
+            );
+
+            hearts.appendChild(heart);
+
+            setTimeout(
+                function(){
+                    heart.remove();
+                },
+                11000
+            );
+
+        }
+
+    },
+    1800
+);
+
+</script>
+
+</body>
+  </html>
